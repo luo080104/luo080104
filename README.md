@@ -82,14 +82,14 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=luo080104&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&include_all_commits=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=luo080104&show_icons=true&theme=default&hide_border=true&bg_color=00000000&include_all_commits=true" />
-    <img height="175" src="https://github-readme-stats.vercel.app/api?username=luo080104&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&include_all_commits=true" alt="luo080104 GitHub Stats" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luo080104/luo080104/output/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luo080104/luo080104/output/stats-light.svg" />
+    <img width="49%" src="https://raw.githubusercontent.com/luo080104/luo080104/output/stats-dark.svg" alt="luo080104 GitHub Stats" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=luo080104&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=luo080104&layout=compact&theme=default&hide_border=true&bg_color=00000000" />
-    <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=luo080104&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000" alt="luo080104 Top Languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luo080104/luo080104/output/langs-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luo080104/luo080104/output/langs-light.svg" />
+    <img width="49%" src="https://raw.githubusercontent.com/luo080104/luo080104/output/langs-dark.svg" alt="luo080104 Top Languages" />
   </picture>
 </div>
 
