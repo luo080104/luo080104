@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="luo080104 — Developer Profile">
+  <defs>
+    <linearGradient id="pbg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <radialGradient id="pglow-l" cx="80%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="60%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <pattern id="pgrid-l" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#0f172a" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#pbg-l)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#pgrid-l)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#pglow-l)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="15" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Left Identity -->
+  <g transform="translate(56, 54)">
+    <rect x="0" y="0" width="232" height="26" rx="13" fill="#0284c7" fill-opacity="0.09" stroke="#0284c7" stroke-opacity="0.3"/>
+    <circle cx="15" cy="13" r="4" fill="#059669"/>
+    <text x="28" y="17" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1">SCUT · GUANGZHOU · BUILDER</text>
+
+    <text x="0" y="80" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">
+      Hi, I'm <tspan fill="url(#accent-l)">luo080104</tspan>
+    </text>
+
+    <text x="0" y="116" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">
+      Python · Information Retrieval · AI Agents · Interactive Web Apps
+    </text>
+
+    <text x="0" y="150" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+      $ focus --mode="verifiable, reproducible, offline-first"
+    </text>
+  </g>
+
+  <!-- Right Geek Telemetry Card -->
+  <g transform="translate(716, 40)">
+    <rect x="0" y="0" width="430" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="0" y="0" width="430" height="32" rx="12" fill="#f1f5f9"/>
+    <rect x="0" y="20" width="430" height="12" fill="#f1f5f9"/>
+    <circle cx="18" cy="16" r="5" fill="#ef4444"/>
+    <circle cx="36" cy="16" r="5" fill="#f59e0b"/>
+    <circle cx="54" cy="16" r="5" fill="#10b981"/>
+    <text x="76" y="20" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">profile.json — luo080104</text>
+
+    <g transform="translate(20, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+      <text x="0" y="0" fill="#94a3b8">{</text>
+      <text x="16" y="22"><tspan fill="#0369a1">"school"</tspan><tspan fill="#64748b">: </tspan><tspan fill="#b45309">"South China Univ. of Tech (SCUT)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="16" y="44"><tspan fill="#0369a1">"stack"</tspan><tspan fill="#64748b">: </tspan><tspan fill="#047857">["Python", "FastAPI", "TypeScript"]</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="16" y="66"><tspan fill="#0369a1">"building"</tspan><tspan fill="#64748b">: </tspan><tspan fill="#b45309">"SCUT Insight (IR &amp; Evidence UI)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="16" y="88"><tspan fill="#0369a1">"interests"</tspan><tspan fill="#64748b">: </tspan><tspan fill="#6d28d9">["Search/RAG", "Agents", "EdTech"]</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="16" y="110"><tspan fill="#0369a1">"status"</tspan><tspan fill="#64748b">: </tspan><tspan fill="#059669">"shipping &amp; benchmarking 🚀"</tspan></text>
+      <text x="0" y="132" fill="#94a3b8">}</text>
+    </g>
+  </g>
+</svg>
