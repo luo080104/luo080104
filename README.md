@@ -1,84 +1,45 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-dark.svg" alt="luo080104 — Developer Profile" width="100%" />
-  </picture>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <img src="./assets/hero-light.svg" alt="luo080104 · 华南理工大学 · 检索系统与交互设计" width="100%">
+</picture>
 
-<br />
+<p align="center"><samp>
+  <a href="https://scut-insight.snowy-bloom-8698.chatgpt.site">SCUT Insight ↗</a>　·　
+  <a href="https://luo080104.github.io/english-quiz/#/">English Quiz</a>　·　
+  <a href="https://luo080104.github.io/chem-quiz/">Chemistry Quiz</a>　·　
+  <a href="https://github.com/luo080104?tab=repositories">Repositories</a>
+</samp></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/SCUT-Guangzhou-005831?style=flat-square&logo=academia&logoColor=white" alt="SCUT Guangzhou" />
-  <img src="https://img.shields.io/badge/Focus-IR%20%26%20AI%20Agents-0284c7?style=flat-square&logo=probot&logoColor=white" alt="IR and AI Agents" />
-  <img src="https://img.shields.io/badge/Primary-Python%20%7C%20TypeScript-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python & TypeScript" />
-  <a href="https://github.com/luo080104?tab=repositories">
-    <img src="https://img.shields.io/github/followers/luo080104?style=flat-square&color=34d399&label=Followers" alt="GitHub Followers" />
-  </a>
-</p>
+我在华南理工大学读书，喜欢把自己学习时遇到的问题做成能直接打开的小工具。最近在研究一个问题，**搜到一篇相关报道后，哪一句能回答我的提问？**
 
----
+## [SCUT Insight 2.0](https://github.com/luo080104/python-)
 
-### 🚀 Featured Projects
+在 60 篇华工英文报道里检索、收藏和核对原句。试试搜 **Confucius Institute in Bari**，再问揭牌仪式计划在哪个月举行。两次检索命中同一篇报道，读到的段落却不同。
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/luo080104/python-">🔍 SCUT Insight (<code>python-</code>)</a></h4>
-      <p>华工英文新闻检索与证据阅读系统。基于 <strong>FastAPI + SQLite + 零 CDN 前端</strong>，支持无 API Key 完全离线搜索、固定焦点英文原句核对、真实 HTML 批量导入（可回放 SSE）以及 <strong>E1–E5（BM25 / multilingual-e5-small / Hybrid RRF）</strong> 独立离线基准评测。</p>
-      <p>
-        <code>Python</code> · <code>FastAPI</code> · <code>SQLite</code> · <code>PyTorch</code> · <code>BM25 &amp; RRF</code>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/luo080104/english-quiz">📘 Academic English Quiz (<code>english-quiz</code>)</a></h4>
-      <p>学术英语核心词汇 <strong>300 题</strong>交互式训练工具，覆盖 AWL 子表 1–5，支持顺序刷题、实时反馈与模拟测试，专注高频复习体验。</p>
-      <p>
-        <code>TypeScript</code> · <code>Web App</code> · <code>EdTech</code>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/luo080104/chem-quiz">🧪 College Chemistry Quiz (<code>chem-quiz</code>)</a></h4>
-      <p>大学化学 <strong>500 题</strong>移动端友好练习应用，支持碎片化手机刷题、自动错题本复习与全真模拟考试。</p>
-      <p>
-        <code>TypeScript</code> · <code>Mobile-First</code> · <code>EdTech</code>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>🤖 Exploring AI Agents &amp; Quant Systems</h4>
-      <p>持续研读与实践多智能体系统、RAG 检索评测与自动化工作流（相关学习仓库：<a href="https://github.com/luo080104/ai-agent-book"><code>ai-agent-book</code></a> · <a href="https://github.com/luo080104/Life-Agent-RU-YEE"><code>Life-Agent-RU-YEE</code></a> · <a href="https://github.com/luo080104/UZI-Skill"><code>UZI-Skill</code></a>）。</p>
-      <p>
-        <code>AI Agents</code> · <code>RAG Evaluation</code> · <code>Automation</code>
-      </p>
-    </td>
-  </tr>
-</table>
+<a href="https://scut-insight.snowy-bloom-8698.chatgpt.site"><img src="assets/atlas.gif" width="100%" alt="实录，选中国际合作星，跟随光路打开 Bari 报道"></a>
 
----
+[打开在线版 ↗](https://scut-insight.snowy-bloom-8698.chatgpt.site)　·　[Python 源码](https://github.com/luo080104/python-)　·　[复核检索结果](https://github.com/luo080104/python-/blob/main/reports/course/Results.md)
 
-### 🛠️ Tech Stack
+## 课间练习
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
-  <br />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" />
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
-  <img src="https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=black" alt="Ruff" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+| 打开练习 | 我做了什么 | 代码 |
+|---|---|---|
+| [学术英语](https://luo080104.github.io/english-quiz/#/) | 300 道题，按 AWL 子表 1–5 分组复习，再做一次模拟测试。 | [english-quiz](https://github.com/luo080104/english-quiz) |
+| [大学化学](https://luo080104.github.io/chem-quiz/) | 500 道题，手机练习时保留错题，考前可以集中重做。 | [chem-quiz](https://github.com/luo080104/chem-quiz) |
 
----
+**常用工具**　Python · FastAPI · SQLite · scikit-learn · TypeScript · JavaScript
 
-### 📊 GitHub Telemetry & Contributions
+<details>
+<summary>近期在读与动手实验</summary>
+
+- [深入理解 AI Agent](https://github.com/luo080104/ai-agent-book) · 智能体设计与工程实践
+- [Life Agent](https://github.com/luo080104/Life-Agent-RU-YEE) · 日常任务自动化
+- [UZI Skill](https://github.com/luo080104/UZI-Skill) · 多角色分析流程
+
+</details>
+
+<details>
+<summary>GitHub 活动与语言统计</summary>
 
 <div align="center">
   <picture>
@@ -93,17 +54,7 @@
   </picture>
 </div>
 
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=luo080104&theme=tokyonight&hide_border=true&background=00000000" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=luo080104&theme=default&hide_border=true&background=00000000" />
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=luo080104&theme=tokyonight&hide_border=true&background=00000000" alt="luo080104 GitHub Streak" />
-  </picture>
-</div>
-
-<br />
+</details>
 
 <div align="center">
   <picture>
@@ -111,10 +62,4 @@
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luo080104/luo080104/output/github-contribution-grid-snake.svg" />
     <img alt="GitHub Contribution Grid Snake" src="https://raw.githubusercontent.com/luo080104/luo080104/output/github-contribution-grid-snake-dark.svg" width="100%" />
   </picture>
-</div>
-
----
-
-<div align="center">
-  <sub>Build verifiable systems · Keep code reproducible · <em>Yesterday you said tomorrow.</em></sub>
 </div>
