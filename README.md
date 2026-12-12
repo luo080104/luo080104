@@ -12,13 +12,13 @@
 
 我在华南理工大学读书，喜欢把自己学习时遇到的问题做成能直接打开的小工具。最近在研究一个问题，**搜到一篇相关报道后，哪一句能回答我的提问？**
 
-## [SCUT Insight 2.0](https://github.com/luo080104/python-)
+## [SCUT Insight 2.1](https://github.com/luo080104/python-)
 
-在 60 篇华工英文报道里检索、收藏和核对原句。试试搜 **Confucius Institute in Bari**，再问揭牌仪式计划在哪个月举行。两次检索命中同一篇报道，读到的段落却不同。
+按年份和主题检索华工英文新闻，收藏并核对原句。试试搜 **Confucius Institute in Bari**，再问揭牌仪式计划在哪个月举行。两次检索命中同一篇报道，读到的段落却不同。
 
 <a href="https://scut-insight.snowy-bloom-8698.chatgpt.site"><img src="assets/atlas.gif" width="100%" alt="实录，选中国际合作星，跟随光路打开 Bari 报道"></a>
 
-[打开在线版 ↗](https://scut-insight.snowy-bloom-8698.chatgpt.site)　·　[Python 源码](https://github.com/luo080104/python-)　·　[复核检索结果](https://github.com/luo080104/python-/blob/main/reports/course/Results.md)
+[打开在线版 ↗](https://scut-insight.snowy-bloom-8698.chatgpt.site)　·　[Python 源码](https://github.com/luo080104/python-)　·　[复核检索结果](https://github.com/luo080104/python-/blob/main/docs/V21.md)
 
 ## 课间练习
 
