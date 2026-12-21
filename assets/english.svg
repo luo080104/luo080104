@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 138" width="380" height="138" role="img" aria-label="学术英语 · 300 题 · 按词表练习 · 模拟测试">
+  <defs>
+   <linearGradient id="bg"><stop stop-color="#fcf5e1"/><stop offset="1" stop-color="#fae2b1"/></linearGradient>
+   <clipPath id="frame"><rect width="380" height="138" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+   <rect x=".8" y=".8" width="378.4" height="136.4" rx="14" fill="url(#bg)" stroke="#d5ae6d" stroke-width="1.6"/>
+   <g fill="none" stroke="#b27e42" opacity=".38">
+    <circle cx="291" cy="70" r="62"/><circle cx="291" cy="70" r="72" stroke-dasharray="2 5"/>
+    <path d="M220 87Q272 49 380 28M208 85Q296 46 380 62"/>
+   </g>
+   <g fill="#143d37" font-family="Arial, 'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="22" y="33" fill="#a63b26" font-size="13" letter-spacing="1.85" font-weight="700">ACADEMIC ENGLISH</text>
+    <text x="20" y="79" font-size="28" letter-spacing="1" font-weight="700">学术英语</text>
+    <text x="151" y="78" font-size="18" fill="#a63b26" font-weight="700">300 题</text>
+    <text x="22" y="112" font-size="16">按词表练习 · 模拟测试</text>
+   </g>
+   <path d="M349 18h13v13M362 18 348 32" stroke="#a63b26" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+   <g transform="translate(291 69)">
+   <g transform="rotate(15) translate(9 -1)">
+    <rect x="-31" y="-34" width="65" height="81" rx="8" fill="#9e472c" stroke="#763820" stroke-width="1.5"/>
+    <rect x="-28" y="-31" width="59" height="75" rx="6" fill="none" stroke="#ffb76d"/>
+   </g>
+   <g transform="rotate(2) translate(1 2)">
+    <rect x="-35" y="-37" width="66" height="82" rx="8" fill="#21574d" stroke="#133c35" stroke-width="1.5"/>
+    <rect x="-32" y="-34" width="60" height="76" rx="6" fill="none" stroke="#91c7a1"/>
+   </g>
+   <g transform="rotate(-12) translate(-11 1)">
+    <rect x="-33" y="-38" width="66" height="82" rx="7" fill="#fffaf0" stroke="#995120" stroke-width="1.5"/>
+    <rect x="-29.5" y="-34.5" width="59" height="75" rx="4.5" fill="none" stroke="#cda66e"/>
+    <text x="-1" y="12" font-size="35" fill="#173f36" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-weight="bold">Aa</text>
+    <path d="M-19 23H19M-12 29H12" stroke="#b17b39" stroke-width="2"/>
+    <path d="M-20-37h12v17l-6-4-6 4Z" fill="#b54428"/>
+   </g>
+   <path d="M24-29Q25-19 32-19Q25-19 24-11Q23-19 15-19Q22-19 24-29Z" fill="#ffe1a2"/>
+   </g>
+  </g>
+</svg>

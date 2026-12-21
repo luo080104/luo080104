@@ -1,9 +1,4 @@
-#!/usr/bin/env python3
-"""Generate self-hosted dark/light GitHub Stats and Top Languages SVGs for luo080104.
-
-Runs inside GitHub Actions with GITHUB_TOKEN so profile cards load reliably from
-raw.githubusercontent.com with zero third-party Vercel rate limits.
-"""
+"""Generate light and dark profile cards using first-party GitHub data."""
 
 from __future__ import annotations
 
@@ -11,6 +6,7 @@ import json
 import os
 import urllib.request
 from collections import defaultdict
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -18,20 +14,13 @@ USER = os.getenv("GITHUB_USER", "luo080104")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 OUT_DIR = Path(os.getenv("OUT_DIR", "dist"))
 
-LANG_COLORS: dict[str, str] = {
-    "Python": "#3572A5",
-    "TypeScript": "#3178C6",
-    "JavaScript": "#F1E05A",
-    "HTML": "#E34C26",
-    "CSS": "#563D7C",
-    "Shell": "#89E051",
-    "Jupyter Notebook": "#DA5B0B",
-}
-
 
 def gh_get(path: str) -> Any:
     url = f"https://api.github.com{path}"
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "luo080104-profile-stats"}
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "luo080104-profile-stats",
+    }
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
     req = urllib.request.Request(url, headers=headers)
@@ -57,159 +46,190 @@ def gh_graphql(query: str, variables: dict[str, Any]) -> Any:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def collect_metrics() -> dict[str, Any]:
-    user = gh_get(f"/users/{USER}")
-    repos = gh_get(f"/users/{USER}/repos?per_page=100&type=owner")
+def public_repos() -> list[dict[str, Any]]:
+    """Return the user's public repositories, regardless of token visibility."""
+    page = 1
+    repos = {}
+    while True:
+        batch = gh_get(
+            f"/users/{USER}/repos?type=owner&sort=full_name&per_page=100&page={page}"
+        )
+        for repo in batch:
+            if not repo["private"] and repo.get("visibility", "public") == "public":
+                repos[repo["name"]] = repo
+        if len(batch) < 100:
+            return list(repos.values())
+        page += 1
 
-    own_repos = [r for r in repos if not r.get("fork")]
-    total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
-    total_forks = sum(int(r.get("forks_count", 0)) for r in repos)
 
-    lang_bytes: dict[str, int] = defaultdict(int)
-    for r in own_repos:
-        if r.get("name") == USER:
-            continue
-        langs = gh_get(f"/repos/{USER}/{r['name']}/languages")
-        for lang, b in langs.items():
-            # Skip raw archived HTML dumps in python- if Linguist cache hasn't updated yet
-            if r["name"] == "python-" and lang == "HTML" and int(b) > 1_000_000:
-                continue
-            lang_bytes[lang] += int(b)
-
-    total_commits = 0
-    total_prs = 0
-    total_issues = 0
-    gql = gh_graphql(
-        """
+def year_commits() -> int | None:
+    """GitHub's native commit metric for its default one-year window."""
+    query = """
         query($login: String!) {
           user(login: $login) {
             contributionsCollection {
               totalCommitContributions
-              restrictedContributionsCount
             }
-            pullRequests(first: 1) { totalCount }
-            issues(first: 1) { totalCount }
           }
         }
-        """,
-        {"login": USER},
-    )
-    if gql and gql.get("data") and gql["data"].get("user"):
-        u = gql["data"]["user"]
-        cc = u["contributionsCollection"]
-        total_commits = int(cc["totalCommitContributions"]) + int(cc["restrictedContributionsCount"])
-        total_prs = int(u["pullRequests"]["totalCount"])
-        total_issues = int(u["issues"]["totalCount"])
+    """
+    try:
+        data = gh_graphql(query, {"login": USER})
+        if not data or data.get("errors"):
+            return None
+        contributions = data["data"]["user"]["contributionsCollection"]
+        return int(contributions["totalCommitContributions"])
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
 
+
+def collect_metrics() -> dict[str, Any]:
+    user = gh_get(f"/users/{USER}")
+    repos = public_repos()
+    owned = [repo for repo in repos if not repo["fork"]]
+    counts: dict[str, int] = defaultdict(int)
+    for repo in owned:
+        if repo["name"].casefold() == USER.casefold():
+            continue
+        # Use the official Linguist breakdown, including each repo's .gitattributes.
+        languages = gh_get(f"/repos/{USER}/{repo['name']}/languages")
+        for language, num_bytes in languages.items():
+            counts[language] += int(num_bytes)
     return {
         "login": USER,
-        "public_repos": int(user.get("public_repos", len(repos))),
-        "original_repos": len(own_repos),
-        "followers": int(user.get("followers", 0)),
-        "stars": total_stars,
-        "forks": total_forks,
-        "commits": total_commits,
-        "prs": total_prs,
-        "issues": total_issues,
-        "languages": sorted(lang_bytes.items(), key=lambda x: -x[1])[:5],
+        "public_repos": int(user["public_repos"]),
+        "original_repos": len(owned),
+        "followers": int(user["followers"]),
+        "stars": sum(int(r["stargazers_count"]) for r in owned),
+        "commits": year_commits(),
+        "languages": sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])),
     }
 
 
-def render_stats_svg(m: dict[str, Any], dark: bool) -> str:
-    bg = "#0d1117" if dark else "#ffffff"
-    border = "#30363d" if dark else "#d0d7de"
-    title = "#58a6ff" if dark else "#0969da"
-    label = "#c9d1d9" if dark else "#24292f"
-    val = "#f0f6fc" if dark else "#0f172a"
-    accent = "#34d399" if dark else "#059669"
-    sub = "#8b949e" if dark else "#57606a"
-    ring_bg = "#21262d" if dark else "#eaeef2"
+def language_rows(totals: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    """Show the top five without discarding the denominator's long tail."""
+    visible = [(name, size) for name, size in totals if size > 0]
+    if len(visible) <= 5:
+        return visible
+    return visible[:5] + [("Other", sum(size for _, size in visible[5:]))]
 
-    rows = [
-        ("Total Commits (1Y)", str(m["commits"])),
-        ("Public Repositories", f"{m['public_repos']} ({m['original_repos']} original)"),
-        ("Stars Earned", str(m["stars"])),
-        ("Pull Requests / Issues", f"{m['prs']} / {m['issues']}"),
-        ("Followers", str(m["followers"])),
-    ]
-    rows_svg = []
-    for i, (k, v) in enumerate(rows):
-        y = 74 + i * 24
-        rows_svg.append(
-            f'<text x="24" y="{y}" fill="{label}" font-size="13">{k}</text>'
-            f'<text x="310" y="{y}" text-anchor="end" fill="{val}" font-size="13" font-weight="700">{v}</text>'
-        )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="460" height="195" viewBox="0 0 460 195" role="img" aria-label="{m['login']} GitHub Stats">
-  <rect x="0.5" y="0.5" width="459" height="194" rx="12" fill="{bg}" stroke="{border}"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="36" fill="{title}" font-size="16" font-weight="700">{m['login']}'s GitHub Stats</text>
-    <line x1="24" y1="48" x2="310" y2="48" stroke="{border}" stroke-width="1"/>
-    {''.join(rows_svg)}
-    <g transform="translate(385, 102)">
-      <circle cx="0" cy="0" r="42" fill="none" stroke="{ring_bg}" stroke-width="7"/>
-      <circle cx="0" cy="0" r="42" fill="none" stroke="{accent}" stroke-width="7" stroke-dasharray="220 264" stroke-linecap="round" transform="rotate(-90)"/>
-      <text x="0" y="5" text-anchor="middle" fill="{val}" font-size="20" font-weight="800">{m['commits']}</text>
-      <text x="0" y="22" text-anchor="middle" fill="{sub}" font-size="10">COMMITS</text>
-    </g>
+def theme(dark: bool) -> tuple[str, ...]:
+    if dark:
+        return "#102c29", "#35554c", "#fff4d6", "#c7ded2", "#ffbf77", "#8accb0"
+    return "#fcf7eb", "#d9ccab", "#113d34", "#435f56", "#a64024", "#247463"
+
+
+def text(x, y, content, color, size=16, weight=400, anchor="start") -> str:
+    return (
+        f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
+        f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(content))}</text>'
+    )
+
+
+def card(title: str, body: str, dark: bool) -> str:
+    paper, border, ink, _, accent, _ = theme(dark)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="206"
+    viewBox="0 0 480 206" role="img" aria-labelledby="title">
+  <title id="title">{escape(title)}</title>
+  <rect width="478" height="204" x="1" y="1" rx="16" fill="{paper}" stroke="{border}" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M28 19l7 9-7 9-7-9Z" fill="{accent}"/>
+    {text(46, 35, title, ink, 21, 700)}
+    <path d="M22 51H458" fill="none" stroke="{border}"/>
+    {body}
   </g>
 </svg>
 """
+
+
+def render_stats_svg(m: dict[str, Any], dark: bool) -> str:
+    _, border, ink, muted, accent, secondary = theme(dark)
+    count = f"{m['commits']:,}" if m["commits"] is not None else "—"
+    body = [
+        text(24, 105, count, accent, 48 if len(count) <= 6 else 34, 700),
+        text(25, 131, "Commit contributions", ink, 16, 600),
+        text(25, 154, "Past 12 months", muted, 15),
+        f'<path d="M221 69V186" stroke="{border}"/>',
+        f'<path d="M26 177H150" stroke="{border}"/><circle cx="155" cy="177" r="3" fill="{secondary}"/>',
+    ]
+    for i, (name, value) in enumerate(
+        [
+            ("Public repositories", m["public_repos"]),
+            ("Non-forks", m["original_repos"]),
+            ("Stars on non-forks", m["stars"]),
+            ("Followers", m["followers"]),
+        ]
+    ):
+        y = 84 + i * 32
+        body.append(text(242, y, name, muted))
+        body.append(text(455, y, f"{value:,}", ink, 18, 700, "end"))
+    return card("GitHub activity", "".join(body), dark)
 
 
 def render_langs_svg(m: dict[str, Any], dark: bool) -> str:
-    bg = "#0d1117" if dark else "#ffffff"
-    border = "#30363d" if dark else "#d0d7de"
-    title = "#58a6ff" if dark else "#0969da"
-    label = "#c9d1d9" if dark else "#24292f"
-    sub = "#8b949e" if dark else "#57606a"
-
-    langs = m["languages"] or [("Python", 1)]
-    total = sum(b for _, b in langs) or 1
-
-    bar_w = 412.0
-    cur_x = 24.0
-    bar_rects = []
-    legend = []
-    for idx, (lang, b) in enumerate(langs):
-        pct = b / total
-        w = max(2.0, bar_w * pct)
-        color = LANG_COLORS.get(lang, "#38bdf8")
-        bar_rects.append(f'<rect x="{cur_x:.1f}" y="58" width="{w:.1f}" height="10" fill="{color}"/>')
-        cur_x += w
-
-        col = idx % 2
-        row = idx // 2
-        lx = 24 + col * 212
-        ly = 98 + row * 28
-        legend.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{color}"/>'
-            f'<text x="{lx + 18}" y="{ly}" fill="{label}" font-size="13" font-weight="600">{lang}</text>'
-            f'<text x="{lx + 188}" y="{ly}" text-anchor="end" fill="{sub}" font-size="12.5">{pct * 100:.1f}%</text>'
+    _, _, ink, muted, _, _ = theme(dark)
+    shades = (
+        ["#85c7a7", "#ffc274", "#72bed5", "#ec8769", "#c8abdc", "#87a69b"]
+        if dark
+        else ["#236655", "#cf8526", "#447e95", "#ad4c36", "#8366a1", "#99ad9e"]
+    )
+    rows = language_rows(m["languages"])
+    total = sum(size for _, size in rows)
+    if total == 0:
+        return card(
+            "Languages by bytes",
+            text(23, 111, "No language data available", muted),
+            dark,
         )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="460" height="195" viewBox="0 0 460 195" role="img" aria-label="{m['login']} Top Languages">
-  <defs>
-    <clipPath id="bar-clip"><rect x="24" y="58" width="412" height="10" rx="5"/></clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="459" height="194" rx="12" fill="{bg}" stroke="{border}"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="24" y="36" fill="{title}" font-size="16" font-weight="700">Most Used Languages (Original Repos)</text>
-    <g clip-path="url(#bar-clip)">{''.join(bar_rects)}</g>
-    {''.join(legend)}
-  </g>
-</svg>
-"""
+    bar, legend = [], []
+    left = 22
+    for idx, (name, size) in enumerate(rows):
+        fraction = size / total
+        width = fraction * 436
+        color = shades[idx]
+        bar.append(
+            f'<rect x="{left:.4f}" y="69" width="{width:.4f}" height="12" fill="{color}"/>'
+        )
+        left += width
+        x, y = 29 + (idx % 2) * 226, 112 + (idx // 2) * 34
+        pct = f"{fraction:.1%}" if fraction >= 0.001 else "<0.1%"
+        label = name if len(name) <= 17 else name[:16] + "…"
+        legend.extend(
+            [
+                f'<circle cx="{x}" cy="{y - 5}" r="6" fill="{color}"/>',
+                text(x + 14, y, label, ink, 14 if len(label) >= 13 else 16, 600),
+                text(x + 199, y, pct, muted, 15, 400, "end"),
+            ]
+        )
+    body = (
+        '<defs><clipPath id="bar"><rect x="22" y="69" width="436" height="12" rx="6"/></clipPath></defs>'
+        + '<g clip-path="url(#bar)">'
+        + "".join(bar)
+        + "</g>"
+        + "".join(legend)
+    )
+    return card("Languages by bytes", body, dark)
 
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     metrics = collect_metrics()
-    (OUT_DIR / "stats-dark.svg").write_text(render_stats_svg(metrics, dark=True), encoding="utf-8")
-    (OUT_DIR / "stats-light.svg").write_text(render_stats_svg(metrics, dark=False), encoding="utf-8")
-    (OUT_DIR / "langs-dark.svg").write_text(render_langs_svg(metrics, dark=True), encoding="utf-8")
-    (OUT_DIR / "langs-light.svg").write_text(render_langs_svg(metrics, dark=False), encoding="utf-8")
-    print("Generated self-hosted profile SVGs:", json.dumps(metrics, ensure_ascii=False))
+    (OUT_DIR / "stats-dark.svg").write_text(
+        render_stats_svg(metrics, dark=True), encoding="utf-8"
+    )
+    (OUT_DIR / "stats-light.svg").write_text(
+        render_stats_svg(metrics, dark=False), encoding="utf-8"
+    )
+    (OUT_DIR / "langs-dark.svg").write_text(
+        render_langs_svg(metrics, dark=True), encoding="utf-8"
+    )
+    (OUT_DIR / "langs-light.svg").write_text(
+        render_langs_svg(metrics, dark=False), encoding="utf-8"
+    )
+    print(
+        "Generated self-hosted profile SVGs:", json.dumps(metrics, ensure_ascii=False)
+    )
 
 
 if __name__ == "__main__":
