@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="206"
+    viewBox="0 0 480 206" role="img" aria-labelledby="title">
+  <title id="title">GitHub activity</title>
+  <rect width="478" height="204" x="1" y="1" rx="16" fill="#102c29" stroke="#35554c" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M28 19l7 9-7 9-7-9Z" fill="#ffbf77"/>
+    <text x="46" y="35" fill="#fff4d6" font-size="21" font-weight="700" text-anchor="start">GitHub activity</text>
+    <path d="M22 51H458" fill="none" stroke="#35554c"/>
+    <text x="24" y="105" fill="#ffbf77" font-size="48" font-weight="700" text-anchor="start">1,158</text><text x="25" y="131" fill="#fff4d6" font-size="16" font-weight="600" text-anchor="start">Commit contributions</text><text x="25" y="154" fill="#c7ded2" font-size="15" font-weight="400" text-anchor="start">Past 12 months</text><path d="M221 69V186" stroke="#35554c"/><path d="M26 177H150" stroke="#35554c"/><circle cx="155" cy="177" r="3" fill="#8accb0"/><text x="242" y="84" fill="#c7ded2" font-size="16" font-weight="400" text-anchor="start">Public repositories</text><text x="455" y="84" fill="#fff4d6" font-size="18" font-weight="700" text-anchor="end">11</text><text x="242" y="116" fill="#c7ded2" font-size="16" font-weight="400" text-anchor="start">Non-forks</text><text x="455" y="116" fill="#fff4d6" font-size="18" font-weight="700" text-anchor="end">7</text><text x="242" y="148" fill="#c7ded2" font-size="16" font-weight="400" text-anchor="start">Stars on non-forks</text><text x="455" y="148" fill="#fff4d6" font-size="18" font-weight="700" text-anchor="end">1</text><text x="242" y="180" fill="#c7ded2" font-size="16" font-weight="400" text-anchor="start">Followers</text><text x="455" y="180" fill="#fff4d6" font-size="18" font-weight="700" text-anchor="end">0</text>
+  </g>
+</svg>
